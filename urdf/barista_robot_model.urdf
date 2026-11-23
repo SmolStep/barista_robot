@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<robot name="barista_robot">
+
+  <!-- Main body: 356 mm diameter x 155 mm high.
+       The link frame is at the cylinder centre; bottom is at z=0. -->
+  <link name="root_link">
+  </link>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="8.0"/>
+      <inertia ixx="0.0833" ixy="0" ixz="0" iyy="0.0833" iyz="0" izz="0.1267"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.178" length="0.155"/></geometry>
+      <material name="barista_blue"><color rgba="0.02 0.04 0.65 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.178" length="0.155"/></geometry>
+    </collision>
+  </link>
+
+  <!-- Four 20 mm diameter aluminum standoffs, 220 mm nominal clear height. -->
+  <link name="standoff_front_left">
+    <inertial><origin xyz="0 0 0"/><mass value="0.08"/><inertia ixx="0.00035" ixy="0" ixz="0" iyy="0.00035" iyz="0" izz="0.000004"/></inertial>
+    <visual><geometry><cylinder radius="0.010" length="0.220"/></geometry><material name="aluminium"><color rgba="0.65 0.65 0.65 1"/></material></visual>
+    <collision><geometry><cylinder radius="0.010" length="0.220"/></geometry></collision>
+  </link>
+  <link name="standoff_front_right">
+    <inertial><origin xyz="0 0 0"/><mass value="0.08"/><inertia ixx="0.00035" ixy="0" ixz="0" iyy="0.00035" iyz="0" izz="0.000004"/></inertial>
+    <visual><geometry><cylinder radius="0.010" length="0.220"/></geometry><material name="aluminium"/></visual>
+    <collision><geometry><cylinder radius="0.010" length="0.220"/></geometry></collision>
+  </link>
+  <link name="standoff_rear_left">
+    <inertial><origin xyz="0 0 0"/><mass value="0.08"/><inertia ixx="0.00035" ixy="0" ixz="0" iyy="0.00035" iyz="0" izz="0.000004"/></inertial>
+    <visual><geometry><cylinder radius="0.010" length="0.220"/></geometry><material name="aluminium"/></visual>
+    <collision><geometry><cylinder radius="0.010" length="0.220"/></geometry></collision>
+  </link>
+  <link name="standoff_rear_right">
+    <inertial><origin xyz="0 0 0"/><mass value="0.08"/><inertia ixx="0.00035" ixy="0" ixz="0" iyy="0.00035" iyz="0" izz="0.000004"/></inertial>
+    <visual><geometry><cylinder radius="0.010" length="0.220"/></geometry><material name="aluminium"/></visual>
+    <collision><geometry><cylinder radius="0.010" length="0.220"/></geometry></collision>
+  </link>
+
+  <!-- Top cup-holder tray: 320 mm diameter; 40 mm thickness is an estimate. -->
+  <link name="cup_holder_tray">
+    <inertial><origin xyz="0 0 0"/><mass value="1.2"/><inertia ixx="0.0104" ixy="0" ixz="0" iyy="0.0104" iyz="0" izz="0.0154"/></inertial>
+    <visual><geometry><cylinder radius="0.160" length="0.090"/></geometry><material name="tray_blue"><color rgba="0.02 0.04 0.65 1"/></material></visual>
+    <collision><geometry><cylinder radius="0.160" length="0.090"/></geometry></collision>
+  </link>
+
+  <!-- Laser scanner is slightly offset in x from the body centre. -->
+  <link name="laser_link">
+    <inertial><origin xyz="0 0 0"/><mass value="0.18"/><inertia ixx="0.00006" ixy="0" ixz="0" iyy="0.00006" iyz="0" izz="0.00010"/></inertial>
+    <visual><geometry><cylinder radius="0.026" length="0.030"/></geometry><material name="scanner_black"><color rgba="0.08 0.08 0.08 1"/></material></visual>
+    <collision><geometry><cylinder radius="0.026" length="0.030"/></geometry></collision>
+  </link>
+
+  <!-- Differential drive wheels: 20.6 mm wide x 70.4 mm diameter. -->
+  <link name="left_wheel">
+    <inertial><origin xyz="0 0 0"/><mass value="0.45"/><inertia ixx="0.00020" ixy="0" ixz="0" iyy="0.00020" iyz="0" izz="0.00028"/></inertial>
+    <visual><origin rpy="1.5707 0 0"/><geometry><cylinder radius="0.0352" length="0.0206"/></geometry><material name="wheel_dark"><color rgba="0.12 0.12 0.12 1"/></material></visual>
+  </link>
+  <link name="right_wheel">
+    <inertial><origin xyz="0 0 0"/><mass value="0.45"/><inertia ixx="0.00020" ixy="0" ixz="0" iyy="0.00020" iyz="0" izz="0.00028"/></inertial>
+    <visual><origin rpy="1.5707 0 0"/><geometry><cylinder radius="0.0352" length="0.0206"/></geometry><material name="wheel_dark"/></visual>
+  </link>
+
+  <!-- Rear ball casters: simplified as a sphere. -->
+  <link name="right_caster">
+    <inertial><origin xyz="0 0 0"/><mass value="0.12"/><inertia ixx="0.00003" ixy="0" ixz="0" iyy="0.00003" iyz="0" izz="0.00003"/></inertial>
+    <visual><geometry><sphere radius="0.025"/></geometry><material name="caster_gray"><color rgba="0.3 0.3 0.3 1"/></material></visual>
+    <collision><geometry><sphere radius="0.025"/></geometry></collision>
+  </link>
+  <link name="left_caster">
+    <inertial><origin xyz="0 0 0"/><mass value="0.12"/><inertia ixx="0.00003" ixy="0" ixz="0" iyy="0.00003" iyz="0" izz="0.00003"/></inertial>
+    <visual><geometry><sphere radius="0.025"/></geometry><material name="caster_gray"><color rgba="0.3 0.3 0.3 1"/></material></visual>
+    <collision><geometry><sphere radius="0.025"/></geometry></collision>
+  </link>
+
+  <!-- Fixed structural joints. Standoffs run from the body top to the tray underside. -->
+  <joint name="base_link_joint" type="fixed">
+    <parent link="root_link"/><child link="base_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="standoff_front_left_joint" type="fixed">
+    <parent link="base_link"/><child link="standoff_front_left"/>
+    <origin xyz="0.105 0.105 0.1875" rpy="0 0 0"/>
+  </joint>
+  <joint name="standoff_front_right_joint" type="fixed">
+    <parent link="base_link"/><child link="standoff_front_right"/>
+    <origin xyz="0.105 -0.105 0.1875" rpy="0 0 0"/>
+  </joint>
+  <joint name="standoff_rear_left_joint" type="fixed">
+    <parent link="base_link"/><child link="standoff_rear_left"/>
+    <origin xyz="-0.105 0.105 0.1875" rpy="0 0 0"/>
+  </joint>
+  <joint name="standoff_rear_right_joint" type="fixed">
+    <parent link="base_link"/><child link="standoff_rear_right"/>
+    <origin xyz="-0.105 -0.105 0.1875" rpy="0 0 0"/>
+  </joint>
+  <joint name="cup_holder_tray_joint" type="fixed">
+    <parent link="base_link"/><child link="cup_holder_tray"/>
+    <origin xyz="0 0 0.3175" rpy="0 0 0"/>
+  </joint>
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/><child link="laser_link"/>
+    <origin xyz="0.035 0 0.0925" rpy="0 0 0"/>
+  </joint>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="left_wheel"/>
+    <origin xyz="0.105 0.105 -0.0775" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit effort="20" velocity="30"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="right_wheel"/>
+    <origin xyz="0.105 -0.105 -0.0775" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit effort="20" velocity="30"/>
+    <dynamics damping="0.05" friction="0.02"/>
+  </joint>
+  <joint name="right_caster_joint" type="fixed">
+    <parent link="base_link"/><child link="right_caster"/>
+    <origin xyz="-0.105 0.105 -0.0775" rpy="0 0 0"/>
+  </joint>
+  <joint name="left_caster_joint" type="fixed">
+    <parent link="base_link"/><child link="left_caster"/>
+    <origin xyz="-0.105 -0.105 -0.0775" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Gazebo Sim sensors and systems. The ROS-Gazebo bridge maps these topics to ROS 2. -->
+  <gazebo reference="laser_link">
+    <sensor name="barista_lidar" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <topic>/scan</topic>
+      <update_rate>10</update_rate>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159265</min_angle>
+            <max_angle>3.14159265</max_angle>
+          </horizontal>
+        </scan>
+        <range><min>0.12</min><max>8.0</max><resolution>0.01</resolution></range>
+      </lidar>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.340</wheel_separation>
+      <wheel_radius>0.0352</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+</robot>
