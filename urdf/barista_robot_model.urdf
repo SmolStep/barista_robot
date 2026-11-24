@@ -68,17 +68,125 @@
     <visual><origin rpy="1.5707 0 0"/><geometry><cylinder radius="0.0352" length="0.0206"/></geometry><material name="wheel_dark"/></visual>
   </link>
 
-  <!-- Rear ball casters: simplified as a sphere. -->
-  <link name="right_caster">
-    <inertial><origin xyz="0 0 0"/><mass value="0.12"/><inertia ixx="0.00003" ixy="0" ixz="0" iyy="0.00003" iyz="0" izz="0.00003"/></inertial>
-    <visual><geometry><sphere radius="0.025"/></geometry><material name="caster_gray"><color rgba="0.3 0.3 0.3 1"/></material></visual>
-    <collision><geometry><sphere radius="0.025"/></geometry></collision>
+  <!-- Front and Rear ball casters -->
+  <!-- Caster Wheel Front -->
+  <link name="front_yaw_link">
+    <visual>
+        <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+        <geometry>
+          <cylinder length="0.015" radius="0.026"/>
+        </geometry>
+        <material name="wheel_dark"/>
+      </visual>
   </link>
-  <link name="left_caster">
-    <inertial><origin xyz="0 0 0"/><mass value="0.12"/><inertia ixx="0.00003" ixy="0" ixz="0" iyy="0.00003" iyz="0" izz="0.00003"/></inertial>
-    <visual><geometry><sphere radius="0.025"/></geometry><material name="caster_gray"><color rgba="0.3 0.3 0.3 1"/></material></visual>
-    <collision><geometry><sphere radius="0.025"/></geometry></collision>
+
+  <joint name="front_yaw_joint" type="continuous">
+    <origin rpy="0 0 0" xyz="0.135 0 -0.0775" />
+    <parent link="base_link" />
+    <child link="front_yaw_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="1000.0" velocity="100.0" />
+    <dynamics damping="0.0" friction="0.1"/>
+  </joint>
+
+  <link name="front_roll_link">
+      <visual>
+        <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+        <geometry>
+          <cylinder length="0.015" radius="0.026"/>
+        </geometry>
+        <material name="wheel_dark"/>
+      </visual>
   </link>
+
+  <joint name="front_roll_joint" type="continuous">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="front_yaw_link" />
+    <child link="front_roll_link" />
+    <axis xyz="1 0 0" />
+    <limit effort="1000.0" velocity="100.0" />
+    <dynamics damping="0.0" friction="0.1"/>
+  </joint>
+
+
+
+  <link name="front_pitch_link">
+    <visual>
+      <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+      <geometry>
+        <sphere radius="0.026"/>
+      </geometry>
+      <material name="wheel_dark"/>
+    </visual>
+  </link>
+
+  <joint name="front_pitch_joint" type="continuous">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="front_roll_link" />
+    <child link="front_pitch_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="1000.0" velocity="100.0" />
+    <dynamics damping="0.0" friction="0.1"/>
+  </joint>
+
+<!-- Caster Wheel Back -->
+  <link name="back_yaw_link">
+    <visual>
+        <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+        <geometry>
+          <cylinder length="0.015" radius="0.026"/>
+        </geometry>
+        <material name="wheel_dark"/>
+      </visual>
+  </link>
+
+  <joint name="back_yaw_joint" type="continuous">
+    <origin rpy="0 0 0" xyz="-0.135 0 -0.0775" />
+    <parent link="base_link" />
+    <child link="back_yaw_link" />
+    <axis xyz="0 0 1" />
+    <limit effort="1000.0" velocity="100.0" />
+    <dynamics damping="0.0" friction="0.1"/>
+  </joint>
+
+  <link name="back_roll_link">
+      <visual>
+        <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+        <geometry>
+          <cylinder length="0.015" radius="0.026"/>
+        </geometry>
+        <material name="wheel_dark"/>
+      </visual>
+  </link>
+
+  <joint name="back_roll_joint" type="continuous">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="back_yaw_link" />
+    <child link="back_roll_link" />
+    <axis xyz="1 0 0" />
+    <limit effort="1000.0" velocity="100.0" />
+    <dynamics damping="0.0" friction="0.1"/>
+  </joint>
+
+  <link name="back_pitch_link">
+    <visual>
+      <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
+      <geometry>
+        <sphere radius="0.026"/>
+      </geometry>
+      <material name="wheel_dark"/>
+    </visual>
+  </link>
+
+  <joint name="back_pitch_joint" type="continuous">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="back_roll_link" />
+    <child link="back_pitch_link" />
+    <axis xyz="0 1 0" />
+    <limit effort="1000.0" velocity="100.0" />
+    <dynamics damping="0.0" friction="0.1"/>
+  </joint>
+
 
   <!-- Fixed structural joints. Standoffs run from the body top to the tray underside. -->
   <joint name="base_link_joint" type="fixed">
@@ -107,62 +215,19 @@
   </joint>
   <joint name="laser_joint" type="fixed">
     <parent link="base_link"/><child link="laser_link"/>
-    <origin xyz="0.035 0 0.0925" rpy="0 0 0"/>
+    <origin xyz="0.105 0 0.0925" rpy="0 0 0"/>
   </joint>
   <joint name="left_wheel_joint" type="continuous">
     <parent link="base_link"/><child link="left_wheel"/>
-    <origin xyz="0.105 0.105 -0.0775" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <origin xyz="0 0.155 -0.0775" rpy="0 0 0"/><axis xyz="0 1 0"/>
     <limit effort="20" velocity="30"/>
     <dynamics damping="0.05" friction="0.02"/>
   </joint>
   <joint name="right_wheel_joint" type="continuous">
     <parent link="base_link"/><child link="right_wheel"/>
-    <origin xyz="0.105 -0.105 -0.0775" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <origin xyz="0 -0.155 -0.0775" rpy="0 0 0"/><axis xyz="0 1 0"/>
     <limit effort="20" velocity="30"/>
     <dynamics damping="0.05" friction="0.02"/>
   </joint>
-  <joint name="right_caster_joint" type="fixed">
-    <parent link="base_link"/><child link="right_caster"/>
-    <origin xyz="-0.105 0.105 -0.0775" rpy="0 0 0"/>
-  </joint>
-  <joint name="left_caster_joint" type="fixed">
-    <parent link="base_link"/><child link="left_caster"/>
-    <origin xyz="-0.105 -0.105 -0.0775" rpy="0 0 0"/>
-  </joint>
 
-  <!-- Gazebo Sim sensors and systems. The ROS-Gazebo bridge maps these topics to ROS 2. -->
-  <gazebo reference="laser_link">
-    <sensor name="barista_lidar" type="gpu_lidar">
-      <pose>0 0 0 0 0 0</pose>
-      <topic>/scan</topic>
-      <update_rate>10</update_rate>
-      <lidar>
-        <scan>
-          <horizontal>
-            <samples>720</samples>
-            <resolution>1</resolution>
-            <min_angle>-3.14159265</min_angle>
-            <max_angle>3.14159265</max_angle>
-          </horizontal>
-        </scan>
-        <range><min>0.12</min><max>8.0</max><resolution>0.01</resolution></range>
-      </lidar>
-      <always_on>true</always_on>
-      <visualize>true</visualize>
-    </sensor>
-  </gazebo>
-
-  <gazebo>
-    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
-      <left_joint>left_wheel_joint</left_joint>
-      <right_joint>right_wheel_joint</right_joint>
-      <wheel_separation>0.340</wheel_separation>
-      <wheel_radius>0.0352</wheel_radius>
-      <topic>/cmd_vel</topic>
-      <odom_topic>/odom</odom_topic>
-      <frame_id>odom</frame_id>
-      <child_frame_id>base_link</child_frame_id>
-      <odom_publish_frequency>50</odom_publish_frequency>
-    </plugin>
-  </gazebo>
 </robot>
