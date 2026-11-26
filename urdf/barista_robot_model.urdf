@@ -82,26 +82,31 @@
   </gazebo>
 
   <!-- Gazebo Sim sensors and systems. The ROS-Gazebo bridge maps these topics to ROS 2. -->
-  <gazebo reference="laser_link">
-    <sensor name="barista_lidar" type="gpu_lidar">
-      <pose>0 0 0 0 0 0</pose>
-      <topic>/scan</topic>
-      <update_rate>100</update_rate>
-      <lidar>
-        <scan>
-          <horizontal>
-            <samples>200</samples>
-            <resolution>1</resolution>
-            <min_angle>-3.14159265</min_angle>
-            <max_angle>3.14159265</max_angle>
-          </horizontal>
-        </scan>
-        <range><min>0.12</min><max>8.0</max><resolution>0.01</resolution></range>
-      </lidar>
-      <always_on>true</always_on>
-      <visualize>true</visualize>
-    </sensor>
-  </gazebo>
+    <gazebo reference="laser_scan_frame">
+        <sensor type="gpu_lidar" name="gpu_lidar">
+            <pose relative_to='laser_scan_frame'>0 0 0 0 0 0</pose>
+            <gz_frame_id>laser_scan_frame</gz_frame_id>
+            <always_on>1</always_on>
+            <visualize>true</visualize>
+            <update_rate>100</update_rate>
+            <topic>scan</topic>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>200</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14</min_angle>
+                        <max_angle>3.14</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.1</min>
+                    <max>5.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+            </ray>
+        </sensor>
+    </gazebo>
 
   <!-- Differential drive wheels: 20.6 mm wide x 70.4 mm diameter. -->
   <link name="left_wheel">
@@ -246,14 +251,14 @@
     <visual>
       <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
       <geometry>
-        <sphere radius="0.026"/>
+        <sphere radius="0.0352"/>
       </geometry>
       <material name="wheel_dark"/>
     </visual>
     <collision>
         <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
         <geometry>
-        <sphere radius="0.026"/>
+        <sphere radius="0.0352"/>
         </geometry>
     </collision>
     <inertial>
@@ -362,14 +367,14 @@
     <visual>
       <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
       <geometry>
-        <sphere radius="0.026"/>
+        <sphere radius="0.0352"/>
       </geometry>
       <material name="wheel_dark"/>
     </visual>
     <collision>
         <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
         <geometry>
-        <sphere radius="0.026"/>
+        <sphere radius="0.0352"/>
         </geometry>
     </collision>
     <inertial>
@@ -466,7 +471,7 @@
       <odom_topic>odom</odom_topic>
       <tf_topic>tf</tf_topic>
       <frame_id>odom</frame_id>
-      <child_frame_id>base_link</child_frame_id>
+      <child_frame_id>root_link</child_frame_id>
     </plugin>
   </gazebo>
 
