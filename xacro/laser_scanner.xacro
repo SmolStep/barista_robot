@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:property name="tray_width" value="0.090"/>
+<xacro:property name="tray_radius" value="0.160"/>
+
+<xacro:macro name="laser_scanner" params="name parent xyz rpy">
+
+  <link name="${name + '_link'}">
+    <inertial><origin xyz="0 0 0"/><mass value="0.18"/><inertia ixx="0.00006" ixy="0" ixz="0" iyy="0.00006" iyz="0" izz="0.00010"/></inertial>
+    <visual><geometry><mesh filename="package://barista_robot_description/meshes/slamtec_rplidar_a2m8.dae" scale="1 1 1"/></geometry></visual>
+    <collision><geometry><cylinder radius="0.026" length="0.030"/></geometry></collision>
+  </link>
+
+  <joint name="${name + '_joint'}" type="fixed">
+    <parent link="${parent}"/><child link="${name + '_link'}"/>
+    <origin xyz="0.105 0 0.0725" rpy="0 0 0.7859"/>
+  </joint>
+
+  <link name="${name + '_frame'}">
+  </link>
+
+  <joint name="${name + '_frame_joint'}" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0.03"/>
+    <parent link="${name + '_link'}"/>
+    <child link="${name + '_frame'}"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+
+  <!-- Enable Sensors in Gazebo Sim -->
+  <gazebo>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+        <!-- use ogre2 if ogre v2.x is installed, otherwise use ogre -->
+        <render_engine>ogre2</render_engine>
+    </plugin>
+  </gazebo>
+
+  <!-- Gazebo Sim sensors and systems. The ROS-Gazebo bridge maps these topics to ROS 2. -->
+    <gazebo reference="${name + '_frame'}">
+        <sensor type="gpu_lidar" name="gpu_lidar">
+            <pose relative_to="${name + '_frame'}">0 0 0 0 0 0</pose>
+            <gz_frame_id>${name}_frame</gz_frame_id>
+            <always_on>1</always_on>
+            <visualize>true</visualize>
+            <update_rate>100</update_rate>
+            <topic>scan</topic>
+            <ray>
+                <scan>
+                    <horizontal>
+                        <samples>200</samples>
+                        <resolution>1</resolution>
+                        <min_angle>-3.14</min_angle>
+                        <max_angle>3.14</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.1</min>
+                    <max>5.0</max>
+                    <resolution>0.01</resolution>
+                </range>
+            </ray>
+        </sensor>
+    </gazebo>
+</xacro:macro>
+
+</robot>

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="standoff_radius" value="0.01"/>
+  <xacro:property name="standoff_length" value="0.22"/>
+
+  <xacro:macro name="standoff_rod"
+               params="name parent xyz radius:= ${standoff_radius} length:= ${standoff_length}">
+
+    <link name="${name}">
+      <visual>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+        <material name="aluminium">
+          <color rgba="0.65 0.65 0.65 1"/>
+        </material>
+      </visual>
+      <collision>
+        <geometry>
+          <cylinder radius="${radius}" length="${length}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="${name + '_joint'}" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${name}"/>
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>
