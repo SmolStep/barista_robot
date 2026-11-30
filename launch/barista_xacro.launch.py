@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 import os
-import xacro
 
 from ament_index_python.packages import (get_package_prefix, get_package_share_directory)
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import (IncludeLaunchDescription, DeclareLaunchArgument)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.actions import DeclareLaunchArgument
 from launch.substitutions import (Command, LaunchConfiguration)
 from launch_ros.actions import (Node, SetParameter)
 
@@ -16,18 +14,33 @@ def generate_launch_description():
     xacro_file = 'barista_robot_model.urdf.xacro'
     xacro_desc_path = os.path.join(get_package_share_directory(package_description), "xacro", xacro_file)
 
-    doc = xacro.parse(open(xacro_desc_path))
-    xacro.process_doc(doc)
-    params = {'robot_description': doc.toxml()}
+    declare_include_laser = DeclareLaunchArgument(
+    "include_laser",
+    default_value="true",
+    description="Enable or disable the LiDAR"
+    )
 
+    robot_description = Command([
+        "xacro ",
+        xacro_desc_path,
+        " include_laser:=",
+        LaunchConfiguration("include_laser")
+    ])
+
+    params = {
+        "robot_description": robot_description
+    }   
+
+    robot_name = "Rick"
+
+    # Load Robot State Publisher
     robot_state_publisher_node = Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
         name='robot_state_publisher_node',
-        output="screen",
+        output='screen',
         parameters=[params]
-    )
-    
+    )    
     rviz_config_dir = os.path.join(get_package_share_directory(package_description), 'rviz', 'xacro_vis.rviz')
 
     rviz_node = Node(
@@ -58,28 +71,18 @@ def generate_launch_description():
         os.environ["GZ_SIM_RESOURCE_PATH"] = (':'.join(gazebo_resource_paths))
 
     # Spawn the Robot #
-    declare_spawn_model_name = DeclareLaunchArgument("model_name", default_value="my_robot",
-                                                     description="Model Spawn Name")
-    declare_spawn_x = DeclareLaunchArgument("x", default_value="0.0",
-                                            description="Model Spawn X Axis Value")
-    declare_spawn_y = DeclareLaunchArgument("y", default_value="0.0",
-                                            description="Model Spawn Y Axis Value")
-    declare_spawn_z = DeclareLaunchArgument("z", default_value="0.2",
-                                            description="Model Spawn Z Axis Value")
-    declare_spawn_yaw = DeclareLaunchArgument("yaw", default_value="3.14",
-                                            description="Model Spawn Yaw Value")
     gz_spawn_entity = Node(
         package="ros_gz_sim",
         executable="create",
         name="my_robot_spawn",
         arguments=[
-            "-name", LaunchConfiguration("model_name"),
+            "-name", robot_name,
             "-allow_renaming", "true",
-            "-topic", "robot_description",
-            "-x", LaunchConfiguration("x"),
-            "-y", LaunchConfiguration("y"),
-            "-z", LaunchConfiguration("z"),
-            "-Y", LaunchConfiguration("yaw"),
+            "-topic", "/robot_description",
+            "-x", "0.0",
+            "-y", "-0.5",
+            "-z", "0.2",
+            "-Y", "3.14",
         ],
         output="screen",
     )
@@ -103,14 +106,13 @@ def generate_launch_description():
         output="screen",
     )
 
-    return LaunchDescription([gz_sim, robot_state_publisher_node, rviz_node,        
+    return LaunchDescription([
+            declare_include_laser,
+            robot_state_publisher_node, 
+            rviz_node,        
             # Sets use_sim_time for all nodes started below (doesn't work for nodes started from ignition gazebo) #
             SetParameter(name="use_sim_time", value=True),
-            declare_spawn_model_name,
-            declare_spawn_x,
-            declare_spawn_y,
-            declare_spawn_z,
-            declare_spawn_yaw,
+            gz_sim, 
             gz_spawn_entity,
             gz_bridge
 ])
