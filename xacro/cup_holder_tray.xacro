@@ -4,7 +4,7 @@
 <xacro:property name="tray_width" value="0.090"/>
 <xacro:property name="tray_radius" value="0.160"/>
 
-<xacro:macro name="cup_holder_tray" params="name parent xyz">
+<xacro:macro name="cup_holder_tray" params="name parent xyz color">
 
   <link name="cup_holder_tray">
     <inertial>
@@ -17,7 +17,7 @@
         <cylinder radius="${tray_radius}" length="${tray_width}"/>
       </geometry>
       <material name="tray_blue">
-        <color rgba="0.02 0.04 0.65 1"/>
+        <color rgba="${color}"/>
       </material>
     </visual>
     <collision>
