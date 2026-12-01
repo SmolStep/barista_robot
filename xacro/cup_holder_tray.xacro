@@ -6,7 +6,7 @@
 
 <xacro:macro name="cup_holder_tray" params="name parent xyz color">
 
-  <link name="cup_holder_tray">
+  <link name="${name}">
     <inertial>
       <origin xyz="0 0 0"/>
       <mass value="1.2"/>

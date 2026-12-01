@@ -21,13 +21,6 @@ def generate_launch_description():
         description="Enable or disable the LiDAR"
     )
 
-    robot_description = Command([
-        "xacro ",
-        xacro_desc_path,
-        " include_laser:=",
-        LaunchConfiguration("include_laser")
-    ])
-
     robot_name_1 = "Rick"
     robot_name_2 = "Morty"
 
@@ -38,8 +31,8 @@ def generate_launch_description():
         name='robot_state_publisher_node',
         output='screen',
         namespace=robot_name_1,
-        parameters=[{'frame_prefix': robot_name_1 + '/', 
-                    'robot_description': Command(['xacro ', xacro_desc_path, ' robot_name:=', robot_name_1, ' include_laser:=', LaunchConfiguration("include_laser")])}],
+        parameters=[{'robot_description': Command(['xacro ', xacro_desc_path, ' robot_name:=', robot_name_1, ' include_laser:=', LaunchConfiguration("include_laser")])}],
+        remappings=[("/robot_description", "/Rick/robot_description")],
     )    
 
     # Load Robot State Publisher
@@ -49,9 +42,9 @@ def generate_launch_description():
         name='robot_state_publisher_node',
         output='screen',
         namespace=robot_name_2,
-        parameters=[{'frame_prefix': robot_name_2 + '/', 
-                    'robot_description': Command(['xacro ', xacro_desc_path, ' robot_name:=', robot_name_2, ' include_laser:=', LaunchConfiguration("include_laser")])}],
-    )    
+        parameters=[{'robot_description': Command(['xacro ', xacro_desc_path, ' robot_name:=', robot_name_2, ' include_laser:=', LaunchConfiguration("include_laser")])}],
+        remappings=[("/robot_description", "/Morty/robot_description")],
+    )
 
     rviz_config_dir = os.path.join(get_package_share_directory(package_description), 'rviz', 'two_bots_vis.rviz')
 
@@ -122,8 +115,7 @@ def generate_launch_description():
         name="gz_bridge",
         arguments=[
             "/clock" + "@rosgraph_msgs/msg/Clock" + "[gz.msgs.Clock",
-            robot_name_1 + "/tf" + "@tf2_msgs/msg/TFMessage" + "[gz.msgs.Pose_V",
-            robot_name_2 + "/tf" + "@tf2_msgs/msg/TFMessage" + "[gz.msgs.Pose_V",
+            "/tf" + "@tf2_msgs/msg/TFMessage" + "[gz.msgs.Pose_V",
             robot_name_1 + "/cmd_vel" + "@geometry_msgs/msg/Twist" + "@gz.msgs.Twist",
             robot_name_1 + "/odom" + "@nav_msgs/msg/Odometry" + "[gz.msgs.Odometry",
             robot_name_1 + "/joint_states" + "@sensor_msgs/msg/JointState" + "[gz.msgs.Model",
