@@ -45,7 +45,7 @@
       <visual>
         <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
         <geometry>
-          <cylinder length="0.015" radius="${wheel_radius}"/>
+          <cylinder length="0.015" radius="0.026"/>
         </geometry>
         <material name="caster_wheel_dark">
             <color rgba="0.12 0.12 0.12 1"/>
@@ -54,7 +54,7 @@
     <collision>
         <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
         <geometry>
-          <cylinder length="0.015" radius="${wheel_radius}"/>
+          <cylinder length="0.015" radius="0.026"/>
         </geometry>
     </collision>
     <inertial>
