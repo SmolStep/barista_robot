@@ -20,7 +20,17 @@
             value="${'0.02 0.04 0.65 1.0'}"/>
     </xacro:if>
 
+    <xacro:if value="${'$(arg robot_name)' == 'morty'}">
+        <xacro:property name="robot_rgba"
+            value="${'0.02 0.04 0.65 1.0'}"/>
+    </xacro:if>
+
     <xacro:if value="${'$(arg robot_name)' == 'Rick'}">
+        <xacro:property name="robot_rgba"
+            value="${'0.75 0.02 0.02 1.0'}"/>
+    </xacro:if>
+
+    <xacro:if value="${'$(arg robot_name)' == 'rick'}">
         <xacro:property name="robot_rgba"
             value="${'0.75 0.02 0.02 1.0'}"/>
     </xacro:if>

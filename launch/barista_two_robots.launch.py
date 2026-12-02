@@ -21,8 +21,8 @@ def generate_launch_description():
         description="Enable or disable the LiDAR"
     )
 
-    robot_name_1 = "Rick"
-    robot_name_2 = "Morty"
+    robot_name_1 = "rick"
+    robot_name_2 = "morty"
 
     # Load Robot State Publisher
     rsp_node_rick = Node(
@@ -32,7 +32,7 @@ def generate_launch_description():
         output='screen',
         namespace=robot_name_1,
         parameters=[{'robot_description': Command(['xacro ', xacro_desc_path, ' robot_name:=', robot_name_1, ' include_laser:=', LaunchConfiguration("include_laser")])}],
-        remappings=[("/robot_description", "/Rick/robot_description")],
+        remappings=[("/robot_description", "/" + robot_name_1 + "/robot_description")],
     )    
 
     # Load Robot State Publisher
@@ -43,7 +43,7 @@ def generate_launch_description():
         output='screen',
         namespace=robot_name_2,
         parameters=[{'robot_description': Command(['xacro ', xacro_desc_path, ' robot_name:=', robot_name_2, ' include_laser:=', LaunchConfiguration("include_laser")])}],
-        remappings=[("/robot_description", "/Morty/robot_description")],
+        remappings=[("/robot_description", "/" + robot_name_2 + "/robot_description")],
     )
 
     rviz_config_dir = os.path.join(get_package_share_directory(package_description), 'rviz', 'two_bots_vis.rviz')
@@ -143,7 +143,7 @@ def generate_launch_description():
             '--pitch', '0.0',
             '--roll', '0.0',
             '--frame-id', 'world',
-            '--child-frame-id', 'Rick/odom',
+            '--child-frame-id', robot_name_1 + '/odom',
         ],
     )
 
@@ -159,7 +159,7 @@ def generate_launch_description():
             '--pitch', '0.0',
             '--roll', '0.0',
             '--frame-id', 'world',
-            '--child-frame-id', 'Morty/odom',
+            '--child-frame-id', robot_name_2 + '/odom',
         ],
     )
 
